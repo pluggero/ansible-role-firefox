@@ -5,6 +5,11 @@
       ansible.builtin.include_tasks: noauto_check_installed_version.yml
       when: firefox_installed_version is not defined
 
+    - name: Deny firefox downgrade
+      ansible.builtin.include_tasks: noauto_check_downgrade.yml
+      vars:
+        __firefox_target_version: "{{ firefox_version }}"
+
     - name: Force install if the version numbers do not match
       ansible.builtin.set_fact:
         firefox_force_install: true

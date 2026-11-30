@@ -72,7 +72,7 @@
         dest: /etc/profile.d/firefox_env.sh
         content: |
           #!/bin/sh
-          {% for var in firefox_env_vars %}
+          {% for var in __firefox_env_vars %}
           export {{ var.name }}={{ var.value }}
           {% endfor %}
         mode: "0644"

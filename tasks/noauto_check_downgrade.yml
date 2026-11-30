@@ -1,0 +1,12 @@
+---
+# Expects __firefox_target_version
+- name: Deny firefox downgrade
+  ansible.builtin.assert:
+    that: >-
+      firefox_allow_downgrade
+      or firefox_installed_version | default('') | length == 0
+      or firefox_installed_version is version(__firefox_target_version, '<=')
+    fail_msg: >-
+      Installed firefox {{ firefox_installed_version }} is newer than target
+      {{ __firefox_target_version }}. Raise firefox_version or set firefox_allow_downgrade: true.
+    quiet: true

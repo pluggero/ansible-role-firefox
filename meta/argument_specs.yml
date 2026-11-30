@@ -30,6 +30,13 @@ argument_specs:
         default: false
         description: Force reinstallation of Firefox even if the target version is already installed.
 
+      firefox_allow_downgrade:
+        type: bool
+        default: false
+        description: >-
+          Allow replacing a newer installed Firefox with an older target version and set
+          MOZ_ALLOW_DOWNGRADE. If false, the role fails instead.
+
       firefox_arch:
         type: str
         default: "linux-x86_64"
@@ -75,8 +82,6 @@ argument_specs:
         elements: dict
         default:
           - name: "MOZ_LEGACY_PROFILES"
-            value: "1"
-          - name: "MOZ_ALLOW_DOWNGRADE"
             value: "1"
         description: List of environment variables to configure for Firefox.
         options:
