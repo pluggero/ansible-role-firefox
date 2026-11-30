@@ -4,6 +4,7 @@ firefox_config_dir: "{{ ansible_facts.env.HOME }}/.mozilla/firefox"
 firefox_version: "160.0.1"
 firefox_install_method: "dynamic"
 firefox_force_install: false
+firefox_allow_downgrade: false
 
 firefox_arch: "linux-x86_64"
 firefox_language: "en-US"
@@ -19,8 +20,6 @@ firefox_install_path: "{{ firefox_install_dir }}/firefox-{{ firefox_version }}"
 firefox_env_vars:
   # Prevents Firefox from creating new profiles
   - name: "MOZ_LEGACY_PROFILES"
-    value: "1"
-  - name: "MOZ_ALLOW_DOWNGRADE"
     value: "1"
 
 firefox_profile_config_path: "{{ firefox_config_dir }}/profiles.ini"

@@ -5,3 +5,6 @@ __firefox_certificate_files: >-
      | map(attribute='name')
      | map('regex_replace', '^(.+)$', firefox_certificates_dir ~ '/\1.pem')
      | list }}
+__firefox_env_vars: >-
+  {{ firefox_env_vars
+     + ([{'name': 'MOZ_ALLOW_DOWNGRADE', 'value': '1'}] if firefox_allow_downgrade else []) }}

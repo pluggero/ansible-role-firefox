@@ -31,6 +31,12 @@ The following methods are available:
 - `dynamic`: Installs Firefox from package manager if available in the correct version, otherwise installs from source
 
 ```yaml
+firefox_allow_downgrade: false
+```
+
+Fails if the installed version is newer than the target. `true` allows the downgrade and sets `MOZ_ALLOW_DOWNGRADE=1`.
+
+```yaml
 firefox_policies_dir: "/etc/firefox/policies"
 ```
 
