@@ -10,7 +10,7 @@ argument_specs:
 
       firefox_version:
         type: str
-        default: "160.0.1"
+        default: "162.0.2"
         description: The version of Firefox to install.
 
       firefox_install_method:

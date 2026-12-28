@@ -1,7 +1,7 @@
 ---
 firefox_config_dir: "{{ ansible_facts.env.HOME }}/.mozilla/firefox"
 
-firefox_version: "160.0.1"
+firefox_version: "162.0.2"
 firefox_install_method: "dynamic"
 firefox_force_install: false
 firefox_allow_downgrade: false
